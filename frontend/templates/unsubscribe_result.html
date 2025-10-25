@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+
+{% block title %}Unsubscribed - NYC Block Alerts{% endblock %}
+
+{% block content %}
+<div class="card">
+    <div class="alert alert-info">
+        <h2 style="border: none; margin-bottom: 10px;">✓ Unsubscribed</h2>
+        <p>
+            You have been unsubscribed from NYC Block Alerts. You will no longer receive
+            daily digest emails at <strong>{{ user_email }}</strong>.
+        </p>
+    </div>
+
+    <p style="margin-top: 30px;">
+        We're sorry to see you go! If you change your mind, you can always subscribe again
+        using the same email address.
+    </p>
+
+    <p style="margin-top: 20px;">
+        <a href="/" class="button button-secondary">Return to Home</a>
+    </p>
+</div>
+
+<div class="card">
+    <h3>Feedback</h3>
+    <p>
+        We'd love to hear why you unsubscribed so we can improve the service.
+        If you have a moment, please let us know what could be better.
+    </p>
+</div>
+{% endblock %}

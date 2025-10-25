@@ -1,0 +1,84 @@
+{% extends "base.html" %}
+
+{% block title %}Manage Subscription - NYC Block Alerts{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Manage Your Subscription</h2>
+
+    {% if success %}
+        <div class="alert alert-success">{{ success }}</div>
+    {% endif %}
+
+    {% if error %}
+        <div class="alert alert-error">{{ error }}</div>
+    {% endif %}
+
+    <div style="margin: 20px 0;">
+        <p><strong>Subscribed Address:</strong> {{ user.address }}</p>
+        <p><strong>Block ID:</strong> {{ user.block_id or "Not available" }}</p>
+        <p><strong>Email:</strong> {{ user.email }}</p>
+        <p><strong>Status:</strong>
+            {% if user.active %}
+                <span style="color: green;">✓ Active</span>
+            {% else %}
+                <span style="color: red;">✗ Inactive</span>
+            {% endif %}
+        </p>
+        <p><strong>Member since:</strong> {{ user.created_at.strftime('%B %d, %Y') if user.created_at else 'Unknown' }}</p>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Update Email Address</h3>
+    <form method="POST" action="/manage/update">
+        <input type="hidden" name="token" value="{{ user.manage_token }}">
+
+        <div class="form-group">
+            <label for="email">New Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                value="{{ user.email }}"
+                required
+            >
+        </div>
+
+        <button type="submit">Update Email</button>
+    </form>
+</div>
+
+<div class="card">
+    <h3>📅 Calendar Feed</h3>
+    <p>
+        Subscribe to your personal iCal feed to see block activities in your calendar app
+        (Apple Calendar, Google Calendar, Outlook, etc.):
+    </p>
+    <p style="margin: 20px 0;">
+        <code style="display: block; padding: 10px; word-break: break-all;">{{ feed_url }}</code>
+    </p>
+    <p class="help-text">
+        Copy this URL and paste it into your calendar app's "Subscribe to Calendar" or "Add Calendar by URL" feature.
+    </p>
+</div>
+
+<div class="card">
+    <h3>Unsubscribe</h3>
+    <p style="margin-bottom: 20px;">
+        No longer want to receive notifications? You can unsubscribe at any time.
+    </p>
+
+    {% if user.active %}
+        <a href="/unsubscribe?token={{ user.manage_token }}" class="button button-danger"
+           onclick="return confirm('Are you sure you want to unsubscribe?');">
+            Unsubscribe
+        </a>
+    {% else %}
+        <form method="POST" action="/resubscribe">
+            <input type="hidden" name="token" value="{{ user.manage_token }}">
+            <button type="submit" class="button">Reactivate Subscription</button>
+        </form>
+    {% endif %}
+</div>
+{% endblock %}

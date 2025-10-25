@@ -1,0 +1,51 @@
+{% extends "base.html" %}
+
+{% block title %}Email Verification - NYC Block Alerts{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if success %}
+        <div class="alert alert-success">
+            <h2 style="border: none; margin-bottom: 10px;">✅ {{ message }}</h2>
+        </div>
+
+        {% if user_address %}
+            <p style="margin: 20px 0;">
+                <strong>Subscribed address:</strong> {{ user_address }}
+            </p>
+
+            <p>
+                You'll receive a daily email digest with activities happening on your block.
+                Digests are sent every morning with upcoming and ongoing activities.
+            </p>
+
+            {% if manage_url %}
+                <p style="margin-top: 30px;">
+                    <a href="{{ manage_url }}" class="button">Manage Subscription</a>
+                </p>
+            {% endif %}
+        {% endif %}
+    {% else %}
+        <div class="alert alert-error">
+            <h2 style="border: none; margin-bottom: 10px;">❌ Verification Error</h2>
+            <p>{{ message }}</p>
+        </div>
+
+        <p style="margin-top: 20px;">
+            <a href="/" class="button">Return to Home</a>
+        </p>
+    {% endif %}
+</div>
+
+{% if success %}
+<div class="card">
+    <h3>What You'll Receive</h3>
+    <ul style="margin-left: 20px; line-height: 2;">
+        <li>🚧 Construction permits and street work notifications</li>
+        <li>🎬 Film shoot schedules and parking restrictions</li>
+        <li>🎉 Block parties and street events</li>
+        <li>📅 Optional calendar feed for automatic updates</li>
+    </ul>
+</div>
+{% endif %}
+{% endblock %}

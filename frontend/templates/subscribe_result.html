@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+
+{% block title %}Subscription {% if success %}Successful{% else %}Error{% endif %} - NYC Block Alerts{% endblock %}
+
+{% block content %}
+<div class="card">
+    {% if success %}
+        <div class="alert alert-success">
+            <h2 style="border: none; margin-bottom: 10px;">✅ {{ message }}</h2>
+        </div>
+        <p>
+            Check your inbox for the verification email. Click the link in the email to activate your subscription.
+        </p>
+        <p style="margin-top: 20px;">
+            <strong>Tip:</strong> If you don't see the email, check your spam folder.
+        </p>
+    {% else %}
+        <div class="alert alert-error">
+            <h2 style="border: none; margin-bottom: 10px;">❌ Subscription Error</h2>
+            <p>{{ message }}</p>
+        </div>
+        <p style="margin-top: 20px;">
+            <a href="/" class="button">Try Again</a>
+        </p>
+    {% endif %}
+</div>
+
+<div class="card">
+    <h3>What's Next?</h3>
+    <ol style="margin-left: 20px; line-height: 2;">
+        <li>Check your email for the verification link</li>
+        <li>Click the link to confirm your subscription</li>
+        <li>Start receiving daily digests</li>
+    </ol>
+</div>
+{% endblock %}

@@ -1,0 +1,93 @@
+{% extends "base.html" %}
+
+{% block title %}NYC Block Alerts - Home{% endblock %}
+
+{% block content %}
+<div class="card">
+    <h2>Get Daily Email Alerts for Your Block</h2>
+    <p style="margin-bottom: 20px;">
+        Stay informed about construction, film shoots, street closures, and events happening on your NYC block.
+        All data comes from NYC Open Data, updated daily.
+    </p>
+
+    <form method="POST" action="/subscribe">
+        <div class="form-group">
+            <label for="address">Your NYC Address</label>
+            <input
+                type="text"
+                id="address"
+                name="address"
+                placeholder="123 Main St, Brooklyn, NY"
+                required
+                autocomplete="street-address"
+            >
+            <p class="help-text">
+                Enter your full street address in New York City
+            </p>
+        </div>
+
+        <div class="form-group">
+            <label for="email">Email Address</label>
+            <input
+                type="email"
+                id="email"
+                name="email"
+                placeholder="you@example.com"
+                required
+                autocomplete="email"
+            >
+            <p class="help-text">
+                We'll send you a daily digest of activities on your block
+            </p>
+        </div>
+
+        <button type="submit">Subscribe to Alerts</button>
+    </form>
+</div>
+
+<div class="features">
+    <div class="feature">
+        <div class="feature-icon">🚧</div>
+        <h3>Construction</h3>
+        <p>Street work, gas repairs, and construction permits</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">🎬</div>
+        <h3>Film Shoots</h3>
+        <p>Movie and TV productions with parking restrictions</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">🎉</div>
+        <h3>Events</h3>
+        <p>Block parties, street fairs, and permitted events</p>
+    </div>
+
+    <div class="feature">
+        <div class="feature-icon">📅</div>
+        <h3>Calendar Feed</h3>
+        <p>Subscribe via iCal for your calendar apps</p>
+    </div>
+</div>
+
+<div class="card">
+    <h2>How It Works</h2>
+    <ol style="margin-left: 20px; line-height: 2;">
+        <li>Enter your NYC address and email</li>
+        <li>Verify your email address (we'll send you a link)</li>
+        <li>Receive a daily digest of upcoming and ongoing activities on your block</li>
+        <li>Optional: Subscribe to the calendar feed for automatic updates</li>
+    </ol>
+</div>
+
+<div class="card">
+    <h2>Privacy & Data</h2>
+    <ul style="margin-left: 20px; line-height: 2;">
+        <li>We only store your email and address</li>
+        <li>All activity data comes from public NYC Open Data sources</li>
+        <li>Easy unsubscribe anytime</li>
+        <li>We never sell or share your information</li>
+    </ul>
+</div>
+{% endblock %}
